@@ -349,7 +349,7 @@
         /* --- RESPONSIVE --- */
         @media (max-width: 768px) {
             .nav-links {
-                display: none; /* In a full build, add a hamburger menu here */
+                display: none;
             }
             .connect-container {
                 grid-template-columns: 1fr;
@@ -412,8 +412,7 @@
                 <button class="filter-btn" data-filter="treats">Treats</button>
             </div>
 
-            <div class="menu-grid" id="menu-grid">
-                </div>
+            <div class="menu-grid" id="menu-grid"></div>
         </div>
     </section>
 
@@ -471,11 +470,11 @@
                 </div>
             </div>
             <div class="map-container reveal">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.061266627045!2d77.3713!3d28.6295!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDM3JzQ2LjIiTiA3N8KwMjInMTYuNyJF!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.562064614213!2d77.2273!3d28.6129!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDM2JzQ2LjQiTiA3N8KwMTMnMzguMyJF!5e0!3m2!1sen!2sin!4v1625000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
             </div>
         </div>
         <footer>
-            <p>&copy; 2026 Kafi-Kona. Crafted with Vanilla Code.</p>
+            <p>© 2026 Kafi-Kona. Crafted with Vanilla Code by Abhi Lakshya.</p>
             <p style="margin-top: 0.5rem; font-size: 0.9rem;">contact@kafikona.in | +91 98765 43210</p>
         </footer>
     </section>
@@ -483,15 +482,12 @@
     <script>
         // --- 1. SPA ROUTING ---
         function navigate(pageId) {
-            // Hide all pages
             document.querySelectorAll('.page').forEach(page => {
                 page.classList.remove('active');
             });
-            // Show target page
             document.getElementById(pageId).classList.add('active');
             window.scrollTo(0, 0);
 
-            // Update Nav Links
             document.querySelectorAll('.nav-links li').forEach(link => {
                 link.classList.remove('active-link');
                 if(link.getAttribute('data-target') === pageId) {
@@ -499,7 +495,6 @@
                 }
             });
 
-            // Re-trigger animations
             setTimeout(initObserver, 100);
         }
 
@@ -516,13 +511,13 @@
         // --- 3. MENU DATA & FILTERING ---
         const menuItems = [
             { name: "Hazelnut Cold Brew", price: "₹280", category: "brewed", img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500&q=80" },
-            { name: "Ginger-Infused Masala Chai", price: "₹150", category: "brewed", img: "https://images.unsplash.com/photo-1576092762791-dd9e2220afa1?w=500&q=80" },
+            { name: "Ginger-Infused Masala Chai", price: "₹150", category: "brewed", img: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=500&q=80" }, 
             { name: "Turmeric 'Golden' Latte", price: "₹220", category: "brewed", img: "https://images.unsplash.com/photo-1611162458324-aae1eb4129a4?w=500&q=80" },
             { name: "Paneer Tikka Focaccia", price: "₹320", category: "bites", img: "https://images.unsplash.com/photo-1509722747041-616f39b57569?w=500&q=80" },
             { name: "Peri-Peri Sweet Potato Fries", price: "₹250", category: "bites", img: "https://images.unsplash.com/photo-1585109649139-366815a0d713?w=500&q=80" },
             { name: "Avo & Beetroot Sourdough", price: "₹380", category: "bites", img: "https://images.unsplash.com/photo-1541519227354-08fa5d50c44d?w=500&q=80" },
             { name: "Biscoff Baked Cheesecake", price: "₹350", category: "treats", img: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=500&q=80" },
-            { name: "Rose & Pistachio Tea Cake", price: "₹290", category: "treats", img: "https://images.unsplash.com/photo-1571115177098-24ecfa14c3d1?w=500&q=80" }
+            { name: "Rose & Pistachio Tea Cake", price: "₹290", category: "treats", img: "https://images.unsplash.com/photo-1557308536-ee471ef2c390?w=500&q=80" } 
         ];
 
         const menuGrid = document.getElementById('menu-grid');
@@ -542,7 +537,7 @@
                     menuGrid.appendChild(el);
                 }
             });
-            initObserver(); // Re-bind observer to new elements
+            initObserver();
         }
 
         document.querySelectorAll('.filter-btn').forEach(btn => {
@@ -572,15 +567,15 @@
         const slides = document.querySelectorAll('.slide');
         
         setInterval(() => {
-            slides[currentSlide].classList.remove('active');
-            currentSlide = (currentSlide + 1) % slides.length;
-            slides[currentSlide].classList.add('active');
+            if(slides.length > 0) {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add('active');
+            }
         }, 5000);
 
-        // INITIALIZE
         renderMenu();
         initObserver();
     </script>
 </body>
 </html>
-
